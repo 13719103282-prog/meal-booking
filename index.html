@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#173e31">
+    <title>报餐</title>
+  </head>
+  <body>
+    <header class="banner">
+      <div class="frame header-content">
+        <div class="brand-mark" aria-hidden="true">餐</div>
+        <div class="brand-text"><h1>报餐</h1></div>
+        <button id="sign-out" type="button" class="button header-button" hidden>退出登录</button>
+      </div>
+    </header>
+    <main class="frame" id="app" aria-busy="true">
+      <section id="setup" class="card narrow" hidden>
+        <p class="eyebrow">系统设置</p>
+        <h2>暂未开放报餐</h2>
+        <p>尚未连接报餐数据库。请联系管理员完成部署配置。</p>
+      </section>
+      <section id="login" class="card narrow" hidden>
+        <p class="eyebrow">员工入口</p>
+        <h2>登录报餐</h2>
+        <p>请使用管理员为你开通的账号。</p>
+        <form id="login-form" class="fields">
+          <label for="email">邮箱</label>
+          <input id="email" type="email" autocomplete="username" required>
+          <label for="password">密码</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button id="login-button" class="button primary">登录</button>
+          <p id="login-message" class="feedback" role="status"></p>
+        </form>
+        <p class="hint">忘记密码？请联系管理员。</p>
+      </section>
+      <section id="unavailable" class="card narrow" hidden>
+        <h2>无法进入报餐系统</h2>
+        <p id="unavailable-message"></p>
+        <button id="retry-account" type="button" class="button">重试</button>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="intro">
+          <div><p class="eyebrow">内部用餐</p><h2>你好，<span id="display-name"></span></h2></div>
+          <p id="today-label" class="date-chip"></p>
+        </div>
+        <nav class="nav" aria-label="报餐功能">
+          <button type="button" data-view="booking" aria-current="page">我要报餐</button>
+          <button type="button" data-view="report" hidden>统计结算</button>
+          <button type="button" data-view="account">账号设置</button>
+        </nav>
+        <section id="booking" aria-labelledby="booking-title">
+          <div class="card">
+            <div class="section-top">
+              <div><p class="eyebrow">提交 / 改餐 / 取消</p><h3 id="booking-title">选择用餐日期</h3></div>
+              <label class="compact-field" for="meal-date">用餐日期<input id="meal-date" type="date" required></label>
+            </div>
+            <p class="hint">每人每天一餐，花山、狮岭任选其一。当天及未来 90 天可报餐或修改（北京时间）。</p>
+            <p id="booking-status" class="status-line"></p>
+            <fieldset id="canteen-options" class="choices" disabled>
+              <legend>选择饭堂</legend>
+              <label class="choice"><input type="radio" name="canteen" value="huashan"><span>花山饭堂</span></label>
+              <label class="choice"><input type="radio" name="canteen" value="shiling"><span>狮岭饭堂</span></label>
+            </fieldset>
+            <div class="actions">
+              <button id="save-meal" type="button" class="button primary" disabled>确认报餐</button>
+              <button id="cancel-meal" type="button" class="button" disabled>取消当天报餐</button>
+              <button id="retry-booking" type="button" class="button" hidden>重新加载</button>
+            </div>
+            <p id="booking-message" class="feedback" role="status"></p>
+          </div>
+          <div class="card history-card">
+            <div class="section-top"><div><p class="eyebrow">本人记录</p><h3>未来 30 天报餐（含今天）</h3></div></div>
+            <div id="upcoming-list"></div>
+          </div>
+        </section>
+        <section id="report" aria-labelledby="report-title" hidden>
+          <div class="card">
+            <div class="section-top">
+              <div><p class="eyebrow">仅管理员可见</p><h3 id="report-title">按月统计结算</h3></div>
+              <label class="compact-field" for="report-month">结算月份<input id="report-month" type="month" required></label>
+            </div>
+            <p>两间饭堂分别统计、分别导出。可输入各自的单餐价格试算；价格不会保存。</p>
+            <p class="hint">含当月已报的未来用餐。当天和未来的记录仍可修改，建议次月导出上月账单。报餐记录不等于实际签到。</p>
+            <button type="button" id="refresh-report" class="button">刷新统计</button>
+            <p id="report-message" class="feedback" role="status"></p>
+          </div>
+          <div class="report-grid" id="report-grid"></div>
+        </section>
+        <section id="account" class="card narrow" hidden>
+          <p class="eyebrow">个人账号</p><h3>修改密码</h3>
+          <form id="password-form" class="fields">
+            <label for="new-password">新密码（至少 8 位）</label>
+            <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="confirm-password">确认新密码</label>
+            <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+            <button id="change-password" class="button primary">更新密码</button>
+            <p id="account-message" class="feedback" role="status"></p>
+          </form>
+        </section>
+      </section>
+    </main>
+    <footer class="frame footer">内部使用 · 花山饭堂 / 狮岭饭堂</footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
